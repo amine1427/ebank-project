@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:h2:mem:ebank;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    # IMPORTANT: base64 secret (at least 256-bit). Keep it secret in prod.
+    secret: "bW9ja19zZWNyZXRfMjU2Yml0X2V4YW1wbGVfc2VjcmV0X2Jhc2U2NA=="
+    expiration-seconds: 3600   # RG_3: 1 hour
+
+logging:
+  level:
+    org.springframework.security: INFO
